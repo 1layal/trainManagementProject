@@ -18,16 +18,20 @@ test.describe('Train Reservation System - Functional Tests', () => {
     });
   }
 });
-
 test('Admin can view Add Train form', async ({ page }) => {
-  await page.goto('/login.html'); // Replace with your actual login page
+  await page.goto('/index.html');
   await page.fill('input[type="email"]', process.env.ADMIN_EMAIL);
   await page.fill('input[type="password"]', process.env.ADMIN_PASSWORD);
   await page.click('button[type="submit"]');
 
+  // Wait for login redirect to finish (e.g., dashboard.html)
+  await page.waitForURL('**/dashboard.html', { timeout: 10000 });
+
   await page.goto('/add_train.html');
   await expect(page.locator('form').first()).toBeVisible();
 });
+
+
 
 test('Schedule page loads within 5 seconds', async ({ page }) => {
   await page.goto('/schedule.html');
