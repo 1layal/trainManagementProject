@@ -19,9 +19,13 @@ test.describe('Train Reservation System - Functional Tests', () => {
   }
 });
 
-test('Add Train page contains a form', async ({ page }) => {
-  await page.goto('/add_train.html');
+test('Admin can view Add Train form', async ({ page }) => {
+  await page.goto('/login.html'); // Replace with your actual login page
+  await page.fill('input[type="email"]', process.env.ADMIN_EMAIL);
+  await page.fill('input[type="password"]', process.env.ADMIN_PASSWORD);
+  await page.click('button[type="submit"]');
 
+  await page.goto('/add_train.html');
   await expect(page.locator('form').first()).toBeVisible();
 });
 
