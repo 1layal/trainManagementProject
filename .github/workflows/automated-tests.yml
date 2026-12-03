@@ -29,25 +29,8 @@ jobs:
       - name: Install browser
         run: npx playwright install --with-deps chromium
 
-      - name: Start website and run automated tests
-        run: |
-          python3 -m http.server 4173 > server.log 2>&1 &
-          SERVER_PID=$!
-          trap "kill $SERVER_PID" EXIT
-
-          for i in {1..15}; do
-            if curl -fsS http://127.0.0.1:4173/ > /dev/null; then
-              echo "Website started"
-              break
-            fi
-            if [ $i -eq 15 ]; then
-              cat server.log
-              exit 1
-            fi
-            sleep 1
-          done
-
-          npx playwright test
+      - name: Run automated tests
+        run: npx playwright test
 
       - name: Upload test report
         if: always()
