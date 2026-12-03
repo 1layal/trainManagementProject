@@ -34,7 +34,7 @@ test('Admin can view Add Train form', async ({ page }) => {
 
 
 test('Schedule page loads within 5 seconds', async ({ page }) => {
-  await page.goto('/schedule.html');
+  await page.goto('/Schedule.html');
 
   const loadTime = await page.evaluate(() => {
     return performance.getEntriesByType('navigation')[0]
