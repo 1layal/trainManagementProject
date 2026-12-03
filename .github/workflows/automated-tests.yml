@@ -30,6 +30,9 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run automated tests
+        env:
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
         run: npx playwright test
 
       - name: Upload test report
